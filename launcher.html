@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Blitz</title>
+</head>
+<body>
+    <button onclick="openGame()">Play</button>
+
+    <script>
+        function openGame() {
+            const win = window.open("about:blank", "_blank");
+
+            if (!win) {
+                alert("Please allow pop-ups for this site.");
+                return;
+            }
+
+            win.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Brain Blitz</title>
+                    <style>
+                        html, body {
+                            margin: 0;
+                            width: 100%;
+                            height: 100%;
+                            overflow: hidden;
+                        }
+                        iframe {
+                            width: 100%;
+                            height: 100%;
+                            border: none;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <iframe src="https://calebmerrithew111-gif.github.io/brain-blitz/"></iframe>
+                </body>
+                </html>
+            `);
+
+            win.document.close();
+        }
+    </script>
+</body>
+</html>
